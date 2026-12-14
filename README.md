@@ -2,7 +2,7 @@
 
 **Interactive page:** https://cad281.github.io/ese123-lab5/
 
-All labs: [⌂ Home](https://cad281.github.io/ese123-fall2026/) · [Lab 1: DC Power & Ohm's Law](https://cad281.github.io/ese123-lab1/) · [Lab 2: Digital Multimeter](https://cad281.github.io/ese123-lab2/) · [Lab 3: SPICE & Soldering](https://cad281.github.io/ese123-lab3/) · [Lab 4: Function Generator & Scope](https://cad281.github.io/ese123-lab4/) · [Lab 5: Capacitors & Scope](https://cad281.github.io/ese123-lab5/) · [Lab 6: Operational Amplifiers](https://cad281.github.io/ese123-lab6/) · [Lab 7: Assembly Language & Buzzer](https://cad281.github.io/ese123-lab7/) · [Lab 8: SOS in C](https://cad281.github.io/ese123-lab8/) · [Lab 9: Stopwatch & Timer](https://cad281.github.io/ese123-lab9/) · [Lab 10: Crystal & Clock](https://cad281.github.io/ese123-lab10/) · [Lab 11: ADC & USB Charger](https://cad281.github.io/ese123-lab11/) · [Lab 12: USB-C & Final Assembly](https://cad281.github.io/ese123-lab12/)
+All labs: [⌂ Home](https://cad281.github.io/ese123-fall2026/) · [Lecture notes](https://cad281.github.io/ese123-fall2026/lecture/) · [Lab 1: DC Power & Ohm's Law](https://cad281.github.io/ese123-lab1/) · [Lab 2: Digital Multimeter](https://cad281.github.io/ese123-lab2/) · [Lab 3: SPICE & Soldering](https://cad281.github.io/ese123-lab3/) · [Lab 4: Function Generator & Scope](https://cad281.github.io/ese123-lab4/) · [Lab 5: Capacitors & Scope](https://cad281.github.io/ese123-lab5/) · [Lab 6: Operational Amplifiers](https://cad281.github.io/ese123-lab6/) · [Lab 7: Assembly Language & Buzzer](https://cad281.github.io/ese123-lab7/) · [Lab 8: SOS in C](https://cad281.github.io/ese123-lab8/) · [Lab 9: Stopwatch & Timer](https://cad281.github.io/ese123-lab9/) · [Lab 10: Crystal & Clock](https://cad281.github.io/ese123-lab10/) · [Lab 11: ADC & USB Charger](https://cad281.github.io/ese123-lab11/) · [Lab 12: USB-C & Final Assembly](https://cad281.github.io/ese123-lab12/)
 
 A TA-written guide for ESE 123 students: **what** you do in Lab 5, **why** it matters and **how** to do it. The interactive page has a live two-channel scope simulation of the RC filter, animated cursors and measurements, current flowing through the capacitor branch, and part cards for the board build.
 
@@ -297,3 +297,119 @@ Same concepts and formulas as the Brightspace quiz, with new numbers (not the re
 
 ---
 *Made for ESE 123 students by a TA. Theory values assume ideal parts; real parts are ±1% (resistors) and up to ±10% (capacitors).*
+
+<!--XQ-START-->
+## Lecture notes & exam practice
+
+Read first (from the [ESE 123 lecture notes](https://cad281.github.io/ese123-fall2026/lecture/)):
+
+- [10. Signals: DC, periodic waves & RMS](https://cad281.github.io/ese123-fall2026/lecture/#signals): Signals carry power or information. To compare a wave with DC you use its RMS value: the DC voltage that would heat a resistor the same amou…
+- [11. Oscilloscope, probe grounding, triggering & the function generator](https://cad281.github.io/ese123-fall2026/lecture/#scope): The oscilloscope is a voltmeter that draws a graph of V against time. Its ground clip is connected to earth, so it must go on circuit ground…
+- [12. Capacitors](https://cad281.github.io/ese123-fall2026/lecture/#cap): A capacitor is two conductors separated by an insulator. Charge piles up on the plates: q = C·v. Current through it depends on how fast the …
+
+### Exam-style questions for Lab 5
+
+**Q1** (Practice set Q22 · RC filters). Where would you add a capacitor to make this a low-pass filter?
+
+![figure](https://cad281.github.io/ese123-fall2026/practice/images/q22.jpg)
+
+<details><summary>Answer</summary>
+
+**In parallel with R2**. The output across the capacitor is a low-pass: at high f the capacitor shorts Vout.
+
+</details>
+
+**Q2** (Extra practice · TA-written, exam style). An RC low-pass filter has R = 1 kΩ and C = 0.1 µF. What is its cutoff (half-power) frequency?
+
+<details><summary>Answer</summary>
+
+**1.59 kHz**. f_c = 1/(2πRC) = 1/(2π × 1000 × 1×10⁻⁷) = 1592 Hz.
+
+</details>
+
+**Q3** (Extra practice · TA-written, exam style). At the cutoff frequency, the output amplitude of a first-order RC filter is…
+
+<details><summary>Answer</summary>
+
+**70.7% of the input**. Half power = 1/√2 = 0.707 of the amplitude (−3 dB).
+
+</details>
+
+**Q4** (Extra practice · TA-written, exam style). Where is the output taken for an RC high-pass filter?
+
+<details><summary>Answer</summary>
+
+**Across the resistor**. High-pass: the capacitor is in series, the output is across the resistor to ground.
+
+</details>
+
+**Q5** (Midterm review · Lab 5). Find the reactance of a 100 nF capacitor at 1 kHz and at 10 Hz.
+
+<details><summary>Answer</summary>
+
+**1.59 kΩ and 159 kΩ**. X_C = 1/(2π·1000·100×10⁻⁹) = 1592 Ω
+At 10 Hz (100× lower f): 100× larger = 159 kΩ
+
+</details>
+
+**Q6** (Midterm review · Lab 5). R = 10 kΩ, C = 10 nF. Find the corner frequency.
+
+<details><summary>Answer</summary>
+
+**≈ 1.59 kHz**. f_c = 1/(2π · 10⁴ · 10⁻⁸) = 1/(2π·10⁻⁴) = 1592 Hz
+
+</details>
+
+**Q7** (Midterm review · Lab 5). A high-pass filter has a 2 V_rms input at f = f_c. Find the output and the phase.
+
+<details><summary>Answer</summary>
+
+**1.41 V_rms, leads by 45°**. Gain at f_c = 1/√2 = 0.707 → 2 × 0.707 = 1.41 V_rms
+Phase = 90° − arctan(1) = 45° (output leads)
+
+</details>
+
+**Q8** (Midterm review · Lab 5). For a high-pass filter, find the gain at f = 10·f_c and f = f_c/10.
+
+<details><summary>Answer</summary>
+
+**≈ 0.995 and ≈ 0.0995**. x = 10: 10/√101 = 0.995 (passes)
+x = 0.1: 0.1/√1.01 = 0.0995 (blocked)
+
+</details>
+
+**Q9** (Midterm review · Lab 5). Two 1 kHz waves are 0.1 ms apart. What is the phase difference?
+
+<details><summary>Answer</summary>
+
+**36°**. T = 1 ms
+φ = 360° × 0.1/1 = 36°
+
+</details>
+
+**Q10** (Midterm review · Lab 5). AVDD = 5.0 V, R6 = 59 kΩ (top), R7 = 150 kΩ (bottom). Find TP2. If TP2 must stay below 4.3 V, what is the largest AVDD?
+
+<details><summary>Answer</summary>
+
+**3.59 V; 5.99 V**. TP2 = 5 × 150/209 = 3.59 V
+AVDD_max = 4.3 × 209/150 = 5.99 V
+
+</details>
+
+**Q11** (Midterm review · Lab 5). At 10 Hz the high-pass output reads larger than theory, and the phase falls instead of approaching 90°. Why?
+
+<details><summary>Answer</summary>
+
+**The signal is too small to measure well**. The output is only tens of mV, near the scope’s noise and resolution. Magnitude and phase readings are unreliable there.
+
+</details>
+
+**Q12** (Midterm review · Lab 5). How do you measure V_pp three ways on the scope? Which is the least precise?
+
+<details><summary>Answer</summary>
+
+**Boxes, cursors, auto; boxes are least precise**. Boxes × V/div (least precise), cursors on the peaks, and the automatic V_pp measurement (most convenient).
+
+</details>
+
+<!--XQ-END-->
